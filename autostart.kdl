@@ -1,0 +1,24 @@
+// Add lines like this to spawn processes at startup.
+// Note that running niri as a session supports xdg-desktop-autostart,
+// which may be more convenient to use.
+// See the binds section below for more spawn examples.
+
+// This line starts waybar, a commonly used bar for Wayland compositors.
+spawn-sh-at-startup "dbus-update-activation-environment --all"
+spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets,pkcs11,ssh"
+spawn-at-startup "/usr/libexec/polkit-gnome-authentication-agent-1"
+spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+spawn-sh-at-startup "systemctl --user set-environment XDG_CURRENT_DESKTOP=niri"
+spawn-sh-at-startup "systemctl --user start graphical-session.target"
+spawn-sh-at-startup "sleep 1 && /usr/libexec/xdg-desktop-portal -r &"
+spawn-at-startup "easyeffects" "--gapplication-service"
+spawn-sh-at-startup "python3 $HOME/.config/niri/scripts/niri_tilemod.py"
+spawn-sh-at-startup "noctalia"
+
+// To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
+// spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
+
+hotkey-overlay {
+    // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
+    // skip-at-startup
+}

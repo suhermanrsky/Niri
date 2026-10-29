@@ -1,0 +1,81 @@
+// Example: block out two password managers from screen capture.
+// (This example rule is commented out with a "/-" in front.)
+/-window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+    block-out-from "screen-capture"
+    // Use this instead if you want them visible on third-party screenshot tools.
+    // block-out-from "screencast"
+}
+
+// Example: enable rounded corners for all windows.
+// (This example rule is commented out with a "/-" in front.)
+    window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+// Open the firefox picture-in-picture player as floating by default.
+window-rule {
+    // This app-id regular expression will work for both:
+    // - host Firefox (app-id is "firefox")
+    // - Flatpak Firefox (app-id is "firefox")
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="^com-abdownloadmanager-desktop-AppKt$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="(?i)yad"
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"winrar.exe"#
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"com\.github\.wwmm\.easyeffects"#
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"wihotspot"#
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"org.xfce.ristretto"#
+    open-floating true
+}
+
+window-rule {
+    match app-id="^Alacritty$"
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match app-id="^librewolf$" title="^Picture-in-Picture$"
+    open-floating true
+}
+
+window-rule {
+    match title="^(Picture-in-Picture|Picture in picture)$"
+    open-floating true
+    default-column-width { fixed 720; }
+    default-window-height { fixed 420; }
+}
+
+window-rule {
+    match app-id="^librewolf$" title=r#"^Extension: \(Bitwarden Password Manager\)"#
+    open-floating true
+    default-column-width { fixed 380; }
+    default-window-height { fixed 550; }
+}
